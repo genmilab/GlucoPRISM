@@ -83,9 +83,6 @@ z = readouts["zTzS"]   # Trait and State, Sensor band removed (N x 112)
 
 Pass `seed=0`, `1` or `2` for the seeds averaged in the paper's tables. `readouts` also holds `full`, `zT`, `zS`, `zA` and the pre-head blocks.
 
-> [!TIP]
-> Scripts read `GLUCOPRISM_ROOT` (default: repo root), write to `GLUCOPRISM_OUT` (default: `./artifacts`) and keep runs in `GLUCOPRISM_RUNS`. Everything runs on CPU.
-
 ## Evaluation
 
 Build the data first (see [`data/README.md`](data/README.md)), then:
@@ -98,10 +95,6 @@ python src/scripts/build_results_table.py
 python src/scripts/cross_cohort_transfer.py --released --seeds 0 1 2
 ```
 
-
-> [!WARNING]
-> The cohorts are public but each has its own access terms and data-use agreement, so none is redistributed here. Keep `splits_frozen.json` unchanged to compare with the paper.
-
 ## Results
 
 Every model, including the baselines, is embedded frozen and probed on the same frozen folds (`data/processed/splits_frozen.json`), so comparisons are paired.
@@ -110,9 +103,6 @@ Every model, including the baselines, is embedded frozen and probed on the same 
 - **Within-cohort:** 14 task-cohort cells on four cohorts (CGMacros, ShanghaiT2DM, Stanford, Hall).
 - **Cross-cohort:** twelve transfer directions.
 - **Baselines pretrained on the same corpus:** GlucoFM, CGM-JEPA, X-CGM-JEPA, GluFormer-tiny. **Zero-shot:** Chronos-2, MOMENT, Mantis, MantisV2, CGMformer.
-
-> [!NOTE]
-> Probes are frozen-encoder logistic regressions (L2, lbfgs, C = 1, no inner search, no class weighting) on 5-fold subject-grouped cross-validation repeated 10 times.
 
 **Table 1.** Frozen-encoder results averaged over fourteen within-cohort cells and twelve transfer directions. GlucoPRISM uses the filtered readout z<sub>TS</sub>; trained models use three shared seeds. PR, ROC and F1 are in percentage points; p<sub>Holm</sub> is the window-AUROC comparison with GlucoFM. ref. = reference model for the Holm comparison.
 
@@ -148,9 +138,6 @@ The Human Phenotype Project (HPP) is an external cohort. Its 9,303 participants 
 </p>
 
 The largest gains are in adiposity and liver phenotypes: body-fat correlation rises from 0.260 to 0.427, visceral fat from 0.429 to 0.531 and liver elasticity from 0.038 to 0.265, while HbA1c rises from 0.679 to 0.731 (R<sup>2</sup> 0.430 to 0.514).
-
-> [!NOTE]
-> Labels are concurrent clinical measurements, not prospective disease outcomes.
 
 <details>
 <summary>HPP subject-level AUROC table (DR, HL, OB)</summary>
