@@ -1,0 +1,56 @@
+{
+  "glucoprism": {
+    "default_seed": 5,
+    "config": "config.json",
+    "files": {
+      "5": "released/glucoprism-s5.safetensors",
+      "0": "seeds/glucoprism-s0.safetensors",
+      "1": "seeds/glucoprism-s1.safetensors",
+      "2": "seeds/glucoprism-s2.safetensors"
+    },
+    "inference_params": 506550,
+    "note": "Seed 5 is the released checkpoint, chosen as the seed with the best window-level ROC-AUC over the 14 within-cohort cells; seeds 0-2 are the seeds averaged in the paper's tables."
+  },
+  "glucofm": {
+    "default_seed": 0,
+    "config": "config.json",
+    "files": {
+      "0": "glucofm-s0.safetensors",
+      "1": "glucofm-s1.safetensors",
+      "2": "glucofm-s2.safetensors"
+    }
+  },
+  "cgm_jepa": {
+    "default_seed": 2,
+    "config": "config.json",
+    "files": {
+      "0": "cgm-jepa-s0.safetensors",
+      "1": "cgm-jepa-s1.safetensors",
+      "2": "cgm-jepa-s2.safetensors"
+    },
+    "tensors": 71,
+    "params": 1280224
+  },
+  "x_cgm_jepa": {
+    "default_seed": 1,
+    "config": "config.json",
+    "files": {
+      "0": "x-cgm-jepa-s0.safetensors",
+      "1": "x-cgm-jepa-s1.safetensors",
+      "2": "x-cgm-jepa-s2.safetensors"
+    },
+    "tensors": 136,
+    "params": 2540768
+  },
+  "gluformer": {
+    "default_seed": 0,
+    "config": "config.json",
+    "files": {
+      "0": "gluformer-tiny-s0.safetensors",
+      "1": "gluformer-tiny-s1.safetensors",
+      "2": "gluformer-tiny-s2.safetensors"
+    },
+    "tensors": 51,
+    "params": 648268
+  }
+}
