@@ -1,0 +1,59 @@
+# Credentials
+.kaggle/
+kaggle*.json
+*_key.txt
+*token*.txt
+.olauth
+.env
+*.pem
+
+# Data. The raw cohorts are public but not ours to redistribute, and the built
+# corpus is large. The frozen folds are the deliberate exception.
+#
+# Note the trailing `/*`: excluding `data/processed/` itself would make the
+# negations below unreachable, because git does not descend into an excluded
+# directory. Excluding its *contents* keeps them effective.
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/splits_frozen.json
+!data/processed/pretrain_holdout.json
+*.npz
+*.npy
+
+# Training artefacts
+artifacts/
+kaggle_out/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Released weights live on Hugging Face, not in git. Keep the docs and manifest.
+weights/**/*.safetensors
+*.safetensors
+*.bin
+*.onnx
+*.h5
+!weights/README.md
+!weights/manifest.json

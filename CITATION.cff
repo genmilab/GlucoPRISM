@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this code, the released weights, or the frozen evaluation folds, please cite the paper."
+title: "GlucoPRISM: Protocol-Supervised Pretraining for Cross-Cohort Glucose Transfer"
+abstract: >-
+  Code, released weights and frozen evaluation folds for GlucoPRISM, a
+  continuous glucose monitoring encoder pretrained with protocol supervision
+  into Trait, State and Sensor bands, whose Sensor band is removed at
+  deployment by a fixed projection.
+authors:
+  - family-names: "Dukre"
+    given-names: "Adinath Madhavrao"
+  - family-names: "Mohammad"
+    given-names: "Abdullah"
+  - family-names: "Lu"
+    given-names: "Yifan"
+  - family-names: "Segal"
+    given-names: "Eran"
+  - family-names: "Metwally"
+    given-names: "Ahmed"
+  - family-names: "Razzak"
+    given-names: "Imran"
+license: MIT
+keywords:
+  - continuous glucose monitoring
+  - foundation models
+  - representation learning
+  - cross-cohort transfer
+  - measurement nuisance
+preferred-citation:
+  type: article
+  journal: "arXiv preprint arXiv:2610.12528"
+  url: "https://arxiv.org/abs/2610.12528"
+  title: "GlucoPRISM: Protocol-Supervised Pretraining for Cross-Cohort Glucose Transfer"
+  authors:
+    - family-names: "Dukre"
+      given-names: "Adinath Madhavrao"
+    - family-names: "Mohammad"
+      given-names: "Abdullah"
+    - family-names: "Lu"
+      given-names: "Yifan"
+    - family-names: "Segal"
+      given-names: "Eran"
+    - family-names: "Metwally"
+      given-names: "Ahmed"
+    - family-names: "Razzak"
+      given-names: "Imran"
+  year: 2026
