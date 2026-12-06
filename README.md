@@ -1,35 +1,30 @@
-<h1 align="center">
-<strong>GlucoPRISM: Protocol-Supervised Pretraining for Cross-Cohort Glucose Transfer</strong>
-</h1>
-
 <div align="center">
 
-<a href="https://git.io/typing-svg">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=147B82&center=true&width=560&lines=Trait%2C+State+and+Sensor+bands.;Remove+the+Sensor+band+at+deployment.;112+frozen+dimensions+per+CGM+day."
-alt="Typing SVG"
-style="margin-bottom:-10px; display:block;" />
-</a>
+# GlucoPRISM
+
+### Protocol-Supervised Pretraining for Cross-Cohort Glucose Transfer
+
+Adinath Madhavrao Dukre<sup>\*</sup>, Abdullah Mohammad<sup>\*</sup>, Yifan Lu, Eran Segal, Ahmed Metwally, Imran Razzak
+
+<sup>\*</sup>Equal contribution
 
 [![arXiv](https://img.shields.io/badge/arXiv-2610.12528-b31b1b.svg)](https://arxiv.org/abs/2610.12528)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb.svg)](https://genmilab.github.io/GlucoPRISM/)
-[![Weights](https://img.shields.io/badge/HF-Weights-AECBFA?style=for-the-badge&logo=huggingface&logoColor=FFCC00&labelColor=grey)](https://huggingface.co/adidukrembzuai/glucoprism)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Visitors](https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2Fgenmilab%2FGlucoPRISM&label=Views&countColor=%23147b82&style=for-the-badge)](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fgenmilab%2FGlucoPRISM)
+[![Weights](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-GlucoPRISM-ffc107.svg)](https://huggingface.co/adidukrembzuai/glucoprism)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**[Adinath Madhavrao Dukre](https://github.com/adinathdukre), Abdullah Mohammad, Yifan Lu, Eran Segal, Ahmed Metwally, Imran Razzak**
+<img src="docs/assets/fig_teaser.png" width="95%" alt="GlucoPRISM as a prism: Trait, State and Sensor bands">
 
 </div>
 
-## 🔥 News
-- **[2026-12]** 🚀 Inference and evaluation code, frozen evaluation folds and [weights](https://huggingface.co/adidukrembzuai/glucoprism) released.
-- **[2026-10]** 📄 Paper released on [arXiv](https://arxiv.org/abs/2610.12528).
+**Fig. 1.** GlucoPRISM treats a CGM day like light passing through a prism. (a) Protocol supervision disperses the representation into a Trait block (64 dimensions) that should not change across days or sensors, a State block (48) that may change across days but not across sensors, and a Sensor block (16) that tracks the device. At deployment the Sensor block is filtered out and the remaining 112 dimensions are used with the encoder frozen. (b) Measured. Mean cross-cohort transfer AUROC over twelve directions.
+
+## News
+
+- **[2026-12]** Inference and evaluation code, frozen evaluation folds and weights released.
+- **[2026-10]** Paper released on [arXiv](https://arxiv.org/abs/2610.12528).
 
 ## Overview
-<p align="center">
-<img src="./docs/assets/fig_teaser.png" alt="GlucoPRISM as a prism: Trait, State and Sensor bands" width="100%"/>
-<br/>
-<em><b>Fig. 1.</b> GlucoPRISM treats a CGM day like light passing through a prism. (a) Protocol supervision disperses the representation into a Trait block (64 dimensions) that should not change across days or sensors, a State block (48) that may change across days but not across sensors, and a Sensor block (16) that tracks the device. At deployment the Sensor block is filtered out and the remaining 112 dimensions are used with the encoder frozen. (b) Measured. Mean cross-cohort transfer AUROC over twelve directions.</em>
-</p>
 
 **GlucoPRISM** is a self-supervised encoder for 24-hour continuous glucose monitoring (CGM) windows, built on the GlucoFM backbone. It splits the 128-dimensional representation into three bands with different response contracts:
 
@@ -47,7 +42,68 @@ Synthetic sensor views, different-day pairs and glucose-summary targets supply t
 <em><b>Fig. 2.</b> GlucoPRISM pretraining and fixed readout. (a) Synthetic sensor views and repeated-day views provide distinct supervision. (b) The shared GlucoFM backbone produces a 128-dimensional representation partitioned into Trait (64), State (48) and Sensor (16); auxiliary objectives and a Sensor bottleneck shape these blocks during training. (c) At deployment the fixed filter P<sub>TS</sub> = [I<sub>112</sub> 0] removes the Sensor band and passes the 112 Trait and State dimensions to the downstream probe.</em>
 </p>
 
-## 🏆 Main Results
+## Model Zoo
+
+| Model | Checkpoints | Weights |
+| :-- | :-- | :-- |
+| GlucoPRISM | released seed 5 (default) and seeds 0, 1, 2 | [🤗 adidukrembzuai/glucoprism](https://huggingface.co/adidukrembzuai/glucoprism) |
+| GlucoFM, CGM-JEPA, X-CGM-JEPA, GluFormer-tiny | retrained on the same public corpus, seeds 0, 1, 2 | [🤗 adidukrembzuai/glucoprism](https://huggingface.co/adidukrembzuai/glucoprism) |
+
+Seed 5 is the released GlucoPRISM checkpoint, chosen as the seed with the best window-level ROC-AUC over the 14 within-cohort cells; seeds 0, 1 and 2 are the seeds averaged in the paper's tables. The manifest and model cards are in [`weights/`](weights/).
+
+## Installation
+
+```bash
+git clone https://github.com/genmilab/GlucoPRISM.git
+cd GlucoPRISM
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+**Weights.** Checkpoints for GlucoPRISM (released seed 5 and seeds 0-2) and the four pretrained baselines (seeds 0-2) are on [Hugging Face](https://huggingface.co/adidukrembzuai/glucoprism). Download them into `weights/`:
+
+```bash
+hf download adidukrembzuai/glucoprism --include "*.safetensors" --local-dir weights
+python src/scripts/verify_released.py   # checks against data/reference_embeddings.json
+```
+
+**Embed CGM windows** with the frozen encoder:
+
+```python
+import sys
+sys.path.insert(0, "src/core")
+from cgmkit import encoders
+
+# glucose, mask: (N, 288) arrays on a 5-minute grid; start_idx: (N,) slot of the first reading
+readouts = encoders.embed("glucoprism", glucose, mask, start_idx)
+z = readouts["zTzS"]   # Trait and State, Sensor band removed (N x 112)
+```
+
+Pass `seed=0`, `1` or `2` for the seeds averaged in the paper's tables. `readouts` also holds `full`, `zT`, `zS`, `zA` and the pre-head blocks.
+
+> [!TIP]
+> Scripts read `GLUCOPRISM_ROOT` (default: repo root), write to `GLUCOPRISM_OUT` (default: `./artifacts`) and keep runs in `GLUCOPRISM_RUNS`. Everything runs on CPU.
+
+## Evaluation
+
+Build the data first (see [`data/README.md`](data/README.md)), then:
+
+```bash
+python src/scripts/embed_cohorts.py --released --seeds 0 1 2 \
+       --models glucoprism glucofm cgm_jepa x_cgm_jepa gluformer
+python src/scripts/probe_frozen_folds.py
+python src/scripts/build_results_table.py
+python src/scripts/cross_cohort_transfer.py --released --seeds 0 1 2
+```
+
+
+> [!WARNING]
+> The cohorts are public but each has its own access terms and data-use agreement, so none is redistributed here. Keep `splits_frozen.json` unchanged to compare with the paper.
+
+## Results
+
 Every model, including the baselines, is embedded frozen and probed on the same frozen folds (`data/processed/splits_frozen.json`), so comparisons are paired.
 
 - **Pretraining:** 10,952 daily windows from five public cohorts (REPLACE-BG, Stanford, ShanghaiT2DM, Colás, BIG IDEAs).
@@ -116,54 +172,7 @@ External frozen-encoder evaluation on HPP: subject-level AUROC from ten repetiti
 
 </details>
 
-## ⚡ Quick Start
-
-```bash
-git clone https://github.com/genmilab/GlucoPRISM.git
-cd GlucoPRISM
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-**Weights.** Checkpoints for GlucoPRISM (released seed 5 and seeds 0-2) and the four pretrained baselines (seeds 0-2) are on [Hugging Face](https://huggingface.co/adidukrembzuai/glucoprism). Download them into `weights/`:
-
-```bash
-hf download adidukrembzuai/glucoprism --include "*.safetensors" --local-dir weights
-python src/scripts/verify_released.py   # checks against data/reference_embeddings.json
-```
-
-**Embed CGM windows** with the frozen encoder:
-
-```python
-import sys
-sys.path.insert(0, "src/core")
-from cgmkit import encoders
-
-# glucose, mask: (N, 288) arrays on a 5-minute grid; start_idx: (N,) slot of the first reading
-readouts = encoders.embed("glucoprism", glucose, mask, start_idx)
-z = readouts["zTzS"]   # Trait and State, Sensor band removed (N x 112)
-```
-
-Pass `seed=0`, `1` or `2` for the seeds averaged in the paper's tables. `readouts` also holds `full`, `zT`, `zS`, `zA` and the pre-head blocks.
-
-> [!TIP]
-> Scripts read `GLUCOPRISM_ROOT` (default: repo root), write to `GLUCOPRISM_OUT` (default: `./artifacts`) and keep runs in `GLUCOPRISM_RUNS`. Everything runs on CPU.
-
-**Reproduce the benchmarks.** Build the data first (see [`data/README.md`](data/README.md)), then:
-
-```bash
-python src/scripts/embed_cohorts.py --released --seeds 0 1 2 \
-       --models glucoprism glucofm cgm_jepa x_cgm_jepa gluformer
-python src/scripts/probe_frozen_folds.py
-python src/scripts/build_results_table.py
-python src/scripts/cross_cohort_transfer.py --released --seeds 0 1 2
-```
-
-
-> [!WARNING]
-> The cohorts are public but each has its own access terms and data-use agreement, so none is redistributed here. Keep `splits_frozen.json` unchanged to compare with the paper.
-
-## 🗂️ Repository Layout
+## Repository Structure
 
 ```
 src/core/cgmkit/          data pipeline, encoders, evaluation protocols
@@ -177,7 +186,7 @@ data/                     frozen evaluation folds and corpus manifest
 
 Each folder has a `README.md` describing its scripts.
 
-## 📝 Citation
+## Citation
 
 ```bibtex
 @article{dukre2026glucoprism,
@@ -191,14 +200,10 @@ Each folder has a `README.md` describing its scripts.
 
 See also [`CITATION.cff`](CITATION.cff).
 
-## 📚 Acknowledgments
+## Acknowledgements
+
 GlucoPRISM builds on [GlucoFM](https://arxiv.org/abs/2605.30865) (Li et al., 2026). We also thank the authors of [CGM-JEPA](https://arxiv.org/abs/2605.00933), GluFormer, Chronos-2, MOMENT, Mantis and CGMformer, and the teams behind the public cohorts listed in [`data/README.md`](data/README.md).
 
-## 📨 Contact
-For questions about the code base, open an [issue](https://github.com/genmilab/GlucoPRISM/issues) or email Adinath Madhavrao Dukre at [adinath.dukre@mbzuai.ac.ae](mailto:adinath.dukre@mbzuai.ac.ae).
+## License
 
-## 📜 License
 MIT (see [`LICENSE`](LICENSE)), including the released weights. Third-party checkpoints used as baselines are fetched from their original sources and keep their own licences.
-
-> [!IMPORTANT]
-> For research only. Not approved for clinical use.
